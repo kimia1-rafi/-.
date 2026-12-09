@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KITACOBA — Platform Ujian Digital</title>
+<link rel="icon" type="image/webp" href="kitacoba-icon.webp">
+<link rel="apple-touch-icon" href="kitacoba-icon.webp">
+<meta name="theme-color" content="#070b20">
+<meta name="description" content="KITACOBA — platform ujian digital modern.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-overlay"></div>
+<header>
+  <div class="brand"><img class="brand-logo" src="kitacoba-logo.webp" alt="Logo KITACOBA"><div><b>KITACOBA</b><small>MODERN EDUCATION PLATFORM</small></div></div>
+  <div class="header-right"><button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Ganti tema">☀</button><button class="admin-btn" onclick="openAdmin()">⌘ Admin</button></div>
+</header>
+<main>
+<section id="home" class="hero glass">
+  <div class="eyebrow">✦ DIGITAL EXAMINATION PLATFORM</div><div class="byline">by RAFIYATULLAH</div>
+  <h1>Satu platform.<br><span>Semua ujian terkendali.</span></h1>
+  <p>Platform ujian digital KITACOBA untuk siswa dan administrator. Belajar, mengikuti ujian, dan mengelola evaluasi dalam satu tempat.</p>
+  <button class="primary big" onclick="show('login')">Mulai Tes <span>→</span></button>
+  <div class="hero-note"><span>●</span> AMAN • RESPONSIF • TERINTEGRASI</div>
+  <div class="security-note"><b>⏱ Durasi tes diatur oleh admin</b><span>Keluar saat tes berlangsung dapat dihitung sebagai pelanggaran sesuai pengaturan mata pelajaran.</span></div>
+</section>
+
+<section id="login" hidden class="card glass narrow">
+  <div class="section-title"><div><span class="eyebrow">PESERTA</span><h2 id="loginTitle">Masuk Siswa</h2></div><span class="step">1 / 2</span></div>
+  <p id="loginHint" class="muted">Masukkan username dan password yang diberikan Admin.</p>
+  <div id="accountLoginFields">
+    <label>Username</label><input id="loginUsername" autocomplete="username" placeholder="Masukkan username">
+    <label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password">
+    <button class="primary full" onclick="loginStudent()">Masuk & Lanjut →</button>
+  </div>
+  <button class="ghost full" onclick="show('home')">Kembali</button>
+</section>
+
+<section id="dashboard" hidden class="card glass">
+  <div class="section-title"><div><span class="eyebrow">LANGKAH 02</span><h2>Pilih Mata Pelajaran</h2></div><span class="step">2 / 2</span></div>
+  <div class="student-pill"><span class="avatar">✦</span><div><b id="dashNama">Peserta</b><small id="dashInfo">Jenjang • Sekolah</small></div></div>
+  <p class="muted">Pilih pelajaran yang ingin kamu kerjakan.</p><div id="subjectGrid" class="subject-grid"></div>
+  <button class="ghost full" onclick="logoutStudent()">Keluar Akun</button>
+</section>
+
+<section id="tes" hidden>
+  <div class="top glass"><span id="info"></span><b>⏱ <span id="timer">01:30:00</span></b></div>
+  <div class="block-status" id="blockStatus"></div>
+  <div class="card glass">
+    <div class="question-meta"><p id="nomor"></p><span id="badge"></span></div>
+    <h2 id="soal"></h2><p id="petunjuk" class="muted"></p><div id="pilihan"></div>
+    <div class="question-map" id="questionMap"></div>
+    <div class="nav"><button class="ghost" onclick="prev()">← Sebelumnya</button><button class="primary" onclick="next()">Selanjutnya →</button></div>
+  </div>
+</section>
+
+<section id="hasil" hidden class="card glass result"><div class="result-icon">✓</div><span class="eyebrow">UJIAN SELESAI</span><h1>Terima kasih!</h1><p id="detail">Terima kasih telah mengikuti ujian KITACOBA. Semoga mendapatkan hasil terbaik!</p><div id="studentReview" hidden></div><button class="primary" onclick="show('dashboard')">Kembali ke Dashboard</button></section>
+
+<section id="adminLogin" hidden class="card glass narrow"><span class="eyebrow">AREA ADMIN</span><h2>Masuk ke Dashboard</h2><input id="adminPass" type="password" placeholder="Password Admin"><button class="primary full" onclick="adminMasuk()">Masuk sebagai Admin</button><button class="ghost full" onclick="show('home')">Kembali</button></section>
+
+<section id="admin" hidden>
+  <div class="adminHead glass"><div><span class="eyebrow">CONTROL CENTER</span><h2>Dashboard Admin</h2></div><button class="ghost" onclick="show('home')">Logout</button></div>
+  <div class="admin-overview" id="adminOverview">
+    <div class="overview-card"><small>Total Soal</small><b id="statQuestions">0</b><span>Bank soal</span></div>
+    <div class="overview-card"><small>Total Siswa</small><b id="statStudents">0</b><span>Peserta terdaftar</span></div>
+    <div class="overview-card"><small>Mata Pelajaran</small><b id="statSubjects">0</b><span>Mapel tersedia</span></div>
+    <div class="overview-card"><small>Hasil Ujian</small><b id="statResults">0</b><span>Rekap tersimpan</span></div>
+  </div>
+  <div class="tabs"><button onclick="tab('soal')">▤ Bank Soal</button><button onclick="tab('kelompokAdmin')">▦ Kelompok Kelas</button><button onclick="tab('mapelAdmin')">▧ Mata Pelajaran</button><button onclick="tab('ujianAdmin')">◷ Pengaturan Ujian</button><button onclick="tab('siswaAdmin')">♙ Data Siswa</button><button onclick="tab('hasilAdmin')">▥ Hasil Ujian</button></div>
+  <div id="kelompokTab" hidden class="card glass"><h2>▦ Pengelompokan Kelas</h2><p class="muted">Gabungkan kelas yang memiliki mata pelajaran sama. Satu kelompok dapat memiliki banyak mapel dan aktivasi setiap mapel diatur terpisah.</p><div class="grid2"><div><label>Nama kelompok</label><input id="groupName" placeholder="Contoh: Kelas X IPAS"></div><div><label>Tambah kelas ke daftar</label><div class="inline-add"><input id="newClassName" placeholder="Contoh: X IPAS 1"><button class="ghost" onclick="addClassName()">＋ Kelas</button></div></div></div><h3>Centang anggota kelompok</h3><div id="groupClassChoices" class="group-check-grid"></div><h3>Mata pelajaran kelompok</h3><div id="groupSubjectChoices" class="group-check-grid"></div><button class="primary" onclick="saveGroup()">Simpan Kelompok</button><div id="classGroupList"></div><h3>Daftar Kelas</h3><div id="classList"></div></div>
+
+  <div id="mapelTab" hidden class="card glass"><h2>📚 Kelola Mata Pelajaran</h2><p class="muted">Tambah/hapus mapel. Pengaturan blokir dapat diatur per mapel di bagian Pengaturan Ujian.</p><div class="add-subject-row"><input id="newSubject" placeholder="Contoh: Informatika"><button class="primary" onclick="tambahMapel()">＋ Tambah Mata Pelajaran</button></div><div id="daftarMapel" class="subject-admin-list"></div></div>
+
+  <div id="ujianTab" hidden class="card glass"><h2>⏱ Pengaturan Ujian</h2><div class="settings-box"><h3>🔑 Token Ujian Global</h3><p class="muted">Satu token dapat digunakan untuk semua mata pelajaran yang aktif selama masa berlaku token belum berakhir.</p><label>Token ujian</label><input id="globalExamToken" placeholder="Masukkan token ujian"><label>Berlaku sampai</label><input id="tokenExpiry" type="datetime-local"><label class="switch-line"><span><b>Aktifkan token</b><small>Matikan untuk menutup akses token.</small></span><label class="switch"><input id="tokenEnabled" type="checkbox"><span></span></label></label><button class="primary" onclick="saveGlobalToken()">Simpan Token</button><small id="tokenStatus" class="muted"></small></div><p class="muted">Atur durasi dan apakah keluar dari tes dihitung sebagai pelanggaran untuk setiap mata pelajaran.</p><div class="settings-box"><label>Durasi standar (menit)</label><input id="defaultDuration" type="number" min="1" max="600"><label>Batas pelanggaran sebelum blokir</label><input id="blockLimit" type="number" min="1" max="20"><label class="switch-line"><span><b>🔒 Aktifkan sistem blokir ujian</b><small>Matikan jika admin tidak ingin pelanggaran keluar tes membuat siswa terblokir.</small></span><label class="switch"><input id="globalBlockEnabled" type="checkbox"><span></span></label></label><button class="primary" onclick="saveGlobalSettings()">Simpan Pengaturan Umum</button></div><h3>Pengaturan per mata pelajaran</h3><div id="subjectSettings"></div></div>
+
+  <div id="siswaTab" hidden class="card glass"><h2>👤 Data Siswa</h2><p class="muted">Admin membuat akun siswa melalui Excel. Format kolom: Nama, NISN, Kelas, Username, Password.</p><div class="import-export-box"><button class="ghost" onclick="downloadStudentTemplate()">⬇ Download Template Excel Siswa</button><label>Upload Excel siswa</label><input id="studentExcel" type="file" accept=".xlsx,.xls,.csv" onchange="importStudentsExcel(this)"><span id="studentImportStatus" class="muted"></span></div><div class="student-search-tools"><div class="student-search-field"><label for="studentSearch">Cari siswa</label><input id="studentSearch" type="search" placeholder="Ketik nama atau NISN siswa..." oninput="renderStudentList()"></div><div class="student-class-field"><label for="studentClassFilter">Filter kelas</label><select id="studentClassFilter" onchange="renderStudentList()"><option value="">Semua Kelas</option></select></div></div><div id="studentResultCount" class="muted student-result-count"></div><div id="daftarSiswa"></div></div>
+
+  <div id="soalTab" class="card glass">
+    <h2 id="questionFormTitle">Tambah / Atur Soal</h2>
+    <input id="editingIndex" type="hidden" value="-1">
+    <div class="grid2"><div><label>Jenjang</label><select id="adminTingkat"><option>X</option><option>XI</option><option>XII</option></select></div><div><label>Jenis Soal</label><select id="jenis" onchange="renderQuestionEditor()"><option value="pg">Pilihan Ganda</option><option value="pgk">Pilihan Ganda Kompleks</option><option value="bs">Benar / Salah</option><option value="tabel">Soal Tabel (SMA)</option></select></div></div>
+    <label>Mata Pelajaran</label><select id="adminMapel"></select><label>Pertanyaan</label><textarea id="pertanyaan" placeholder="Tulis soal"></textarea><label>Gambar Soal <span class="muted">(opsional)</span></label><input id="questionImage" type="file" accept="image/*" onchange="previewQuestionImage(this)"><div id="questionImagePreview" class="question-image-preview" hidden></div><div id="editorExtra"></div>
+    <button id="saveQuestionBtn" class="primary" onclick="tambahSoal()">＋ Simpan Soal</button><button id="cancelEditBtn" class="ghost" hidden onclick="resetQuestionForm()">Batal Edit</button>
+    <div class="import-export-box">
+      <h3>📥 Import / 📤 Export</h3>
+      <p class="muted">Import soal dari Excel/CSV atau ZIP. Untuk gambar, gunakan ZIP berisi file Excel + folder <b>gambar</b>, lalu isi kolom <b>Gambar</b> dengan nama file gambarnya.</p>
+      <input id="questionFile" type="file" accept=".xlsx,.xls,.csv,.zip" onchange="importQuestionsFile(this)">
+      <button class="ghost" onclick="downloadQuestionTemplate()">⬇ Template Soal</button>
+      <span id="importStatus" class="muted"></span>
+    </div>
+    <div class="question-bank-area"><div class="question-bank-title"><div><h3>📚 Bank Soal</h3><p class="muted">Pilih mata pelajaran untuk membuka dan mengatur soalnya.</p></div></div><div id="questionSubjectCards" class="question-subject-cards"></div><div id="questionSubjectView" hidden><div class="question-subject-toolbar"><button class="ghost" type="button" onclick="backToQuestionSubjects()">← Semua Mata Pelajaran</button><span id="questionSubjectCount" class="muted"></span></div><div id="daftarSoal"></div></div></div>
+  </div>
+
+  <div id="hasilTab" hidden class="card glass"><h2>📊 Rekap Hasil Ujian</h2><p class="muted">Pilih kelas untuk melihat tabel nilai semua mata pelajaran yang terdaftar. Setiap kelas dapat diunduh ke Excel sendiri.</p><label>Pilih kelas</label><select id="resultClassFilter" onchange="renderClassResults()"><option value="">Pilih kelas</option></select><button class="primary" onclick="exportClassResultsExcel()">📥 Download Rekap Kelas ke Excel</button><div id="classResultTable"></div><h3>Riwayat semua ujian</h3><div id="rekap"></div><button class="danger" onclick="hapusHasil()">🗑 Hapus Semua Rekap</button></div>
+</section>
+</main>
+<div id="blockModal" class="modal" hidden><div class="modal-card"><div class="modal-icon">⚠️</div><h2>Opps, Anda Terblokir</h2><p id="blockMessage"></p><button class="primary" onclick="closeBlockModal()">Mengerti</button></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script><script src="firebase-config.js"></script><script src="firebase-data.js"></script><script src="script.js"></script>
+</body></html>
